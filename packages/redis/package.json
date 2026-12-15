@@ -21,7 +21,7 @@
     "cockatiel": "^3.2.1",
     "ioredis": "^5.10.1",
     "neverthrow": "^8.2.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@hexcrawler/eslint-config": "workspace:*",
@@ -29,6 +29,6 @@
     "@types/node": "^22.19.17",
     "eslint": "^10.2.0",
     "typescript": "^6.0.2",
-    "vitest": "^4.1.4"
+    "vitest": "^4.1.11"
   }
 }

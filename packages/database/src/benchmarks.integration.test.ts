@@ -37,7 +37,7 @@ function makeNewUrl(n: number): NewCrawlURL {
 
 // F-002: Tests share state (batch insert populates rows for hash lookup).
 // describe.sequential ensures execution order is deterministic.
-describe.sequential('PostgreSQL performance benchmarks', () => {
+describe('PostgreSQL performance benchmarks', { concurrent: false }, () => {
   let testDb: TestDatabase;
 
   beforeAll(async () => {

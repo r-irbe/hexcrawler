@@ -9,7 +9,7 @@ import { z } from 'zod';
 
 export const CrawlCompletedPayloadSchema = z.object({
   jobId: z.string().min(1),
-  url: z.string().url(),
+  url: z.url(),
   statusCode: z.number().int().min(100).max(599),
   contentLength: z.number().int().min(0),
   fetchDurationMs: z.number().int().min(0),
@@ -19,7 +19,7 @@ export type CrawlCompletedPayload = z.infer<typeof CrawlCompletedPayloadSchema>;
 
 export const CrawlFailedPayloadSchema = z.object({
   jobId: z.string().min(1),
-  url: z.string().url(),
+  url: z.url(),
   errorKind: z.string().min(1),
   message: z.string(),
   attempt: z.number().int().min(1),
@@ -28,8 +28,8 @@ export const CrawlFailedPayloadSchema = z.object({
 export type CrawlFailedPayload = z.infer<typeof CrawlFailedPayloadSchema>;
 
 export const URLDiscoveredPayloadSchema = z.object({
-  sourceUrl: z.string().url(),
-  discoveredUrl: z.string().url(),
+  sourceUrl: z.url(),
+  discoveredUrl: z.url(),
   depth: z.number().int().min(0),
 });
 
@@ -37,7 +37,7 @@ export type URLDiscoveredPayload = z.infer<typeof URLDiscoveredPayloadSchema>;
 
 export const ContentStoredPayloadSchema = z.object({
   jobId: z.string().min(1),
-  url: z.string().url(),
+  url: z.url(),
   storageKey: z.string().min(1),
   contentType: z.string().min(1),
   sizeBytes: z.number().int().min(0),
@@ -81,7 +81,7 @@ export type DomainEventType = DomainEvent['type'];
 
 export const EventEnvelopeSchema = z.object({
   id: z.string().min(1),
-  timestamp: z.string().datetime(),
+  timestamp: z.iso.datetime(),
   source: z.string().min(1),
   event: DomainEventSchema,
 });
