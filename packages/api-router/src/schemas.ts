@@ -6,7 +6,7 @@ import { z } from 'zod';
 // --- Crawl Submit ---
 
 export const CrawlSubmitSchema = z.object({
-  urls: z.array(z.string().url()).min(1).max(1000),
+  urls: z.array(z.url()).min(1).max(1000),
   maxDepth: z.number().int().min(0).max(100).default(3),
   maxConcurrent: z.number().int().min(1).max(100).default(10),
   allowedDomains: z.array(z.string()).optional(),
@@ -47,8 +47,8 @@ export const CrawlStatusResponseSchema = z.object({
   urlsTotal: z.number().int().min(0),
   urlsCrawled: z.number().int().min(0),
   urlsFailed: z.number().int().min(0),
-  startedAt: z.string().datetime().optional(),
-  completedAt: z.string().datetime().optional(),
+  startedAt: z.iso.datetime().optional(),
+  completedAt: z.iso.datetime().optional(),
 });
 
 export type CrawlStatusResponse = z.infer<typeof CrawlStatusResponseSchema>;
