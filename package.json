@@ -37,7 +37,7 @@
     "@changesets/changelog-github": "^0.6.0",
     "@changesets/cli": "^2.30.0",
     "@stoplight/spectral-cli": "^6.15.1",
-    "@typespec/compiler": "^1.11.0",
+    "@typespec/compiler": "^1.16.0",
     "@typespec/http": "^1.11.0",
     "@typespec/openapi": "^1.11.0",
     "@typespec/openapi3": "^1.11.0",
