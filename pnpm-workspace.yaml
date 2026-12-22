@@ -1,17 +1,3 @@
 packages:
   - "apps/*"
   - "packages/*"
-allowBuild: msgpackr-extract@*
-allowBuilds:
-  "'": true
-  '[': true
-  ']': true
-  b: true
-  f: true
-  j: true
-  o: true
-  p: true
-  r: true
-  s: true
-  t: true
-  u: true
